@@ -1,24 +1,39 @@
 # LiquidTerm — Obsidian Edition
 
-**Beyond the Terminal.**
+**Beyond the Terminal.**  
+*Проект от [busyamessenger](https://busyamessenger.ru)*
 
-Модульный Windows-терминал и интеллектуальное рабочее пространство с AI-агентом на базе **Rust + Tauri 2 + React/TypeScript + xterm.js + WebGL 2 GLSL**.
+**LiquidTerm** — это современный нативный Windows-терминал и интеллектуальное AI-рабочее пространство нового поколения. Он объединяет молниеносную скорость нативного Rust-терминала, умный редактор команд, встроенного автономного AI-агента и строгую эстетику Obsidian.
 
-## Архитектура
+---
 
-- `crates/shared-types` — общие типизированные IPC-контракты.
-- `crates/shell-engine` — обнаружение установленных оболочек Windows (PowerShell 7, Windows PowerShell 5.1, CMD, WSL, Git Bash, Python, Node.js).
-- `crates/terminal-core` — реальный ConPTY-движок (`portable-pty`) с многопоточным чтением вывода и управлением сессиями.
-- `crates/command-engine` — реестр встроенных команд и Command Dashboard.
-- `crates/security-engine` — Obsidian Security Engine (режим `Custom` по умолчанию, проверка границ workspace, маскирование секретов).
-- `crates/storage-engine` — SQLite (WAL) + атомарная запись TOML-конфигурации.
-- `crates/system-engine` — реальный мониторинг CPU, RAM и процессов (`sysinfo`).
-- `crates/network-engine` — реальный DNS lookup и Ping с парсингом EN/RU вывода Windows.
-- `crates/model-engine` — провайдеры Ollama, OpenRouter и OpenAI-compatible + автообнаружение моделей.
-- `crates/agent-harness` — Obsidian AI Agent Harness с обязательной проверкой прав.
-- `src-tauri` — приложение Tauri 2 с типизированным IPC и стримингом событий PTY.
-- `frontend` — React + TypeScript (strict) + xterm.js + WebGL 2 GLSL Aurora Flow.
+## Почему LiquidTerm
+
+- **Мгновенный нативный терминал для Windows**  
+  Полноценная работа с PowerShell 7, Windows PowerShell 5.1, CMD, WSL, Git Bash, Python и Node.js через нативный Windows ConPTY. Никакого тормозящего Electron — ядро написано на Rust.
+- **Умный редактор команд (Smart Command Editor)**  
+  Редактируйте команды как в современной IDE: многострочный ввод, автодополнение, история команд, мгновенное автоисправление опечаток (`gti` → `git`, `Get-NetAdpter` → `Get-NetAdapter`) и быстрый запуск встроенных команд (`dashboard`, `settings`, `monitor`, `network`, `files`).
+- **Встроенный автономный Obsidian AI Agent**  
+  Подключайте любую модель — **OpenAI API**, **Anthropic API**, **OpenRouter** или локальную **Ollama**.
+  - Выполняет многошаговые задачи в выбранной папке проекта.
+  - Запускает команды в отдельной видимой вкладке **Agent Terminal**, не затрагивая вашу рабочую сессию.
+  - Показывает **Diff Preview** (`+N / -M` строк) до изменения файла и позволяет откатить любую правку кнопкой **Undo**.
+  - Поддерживает прикрепление скриншотов (**Vision API** через скрепку, Drag & Drop или `Ctrl+V`), упоминания `@файл`, долговременную память, сохранённые сессии, **Скиллы (Skills)**, **Плагины** и **MCP-серверы**.
+- **Безопасность на первом месте**  
+  API-ключи шифруются через **Windows DPAPI** (ключом текущего пользователя), секреты маскируются перед отправкой, а опасные команды требуют явного подтверждения.
+- **Всё для разработчика в одном окне**  
+  Встроенный файловый менеджер, статус Git, мониторинг CPU/RAM, сетевая диагностика (Ping / DNS) и 6 профилей производительности (от *Obsidian Ultra* до *Gaming Mode* и *Eco Mode*).
+
+---
+
+## Установка (Windows 10 / 11 x64)
+
+1. Скачайте **`LiquidTerm-Setup.exe`** со страницы [Releases](https://github.com/12plages/liquidterm/releases) или с [busyamessenger.ru](https://busyamessenger.ru).
+2. Запустите установщик, выберите папку и нажмите **«Установить и запустить»**.
+3. Готово — Rust, Node.js или дополнительные инструменты не требуются.
+
+---
 
 ## Лицензия
 
-Apache License 2.0 — см. [LICENSE](LICENSE).
+Распространяется под лицензией **Apache License 2.0** — см. [LICENSE](LICENSE).
