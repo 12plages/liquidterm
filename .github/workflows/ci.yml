@@ -1,0 +1,30 @@
+name: LiquidTerm CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  rust-and-frontend:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Frontend install & build
+        run: |
+          npm --prefix frontend ci
+          npm --prefix frontend run build
+      - name: Rust workspace tests
+        run: cargo test --workspace --exclude liquidterm
+      - name: Tauri 2 check
+        run: cargo check -p liquidterm

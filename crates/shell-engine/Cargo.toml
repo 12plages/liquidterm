@@ -1,0 +1,9 @@
+[package]
+name = "shell-engine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+shared-types.workspace = true
+tracing.workspace = true

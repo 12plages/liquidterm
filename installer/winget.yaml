@@ -1,0 +1,8 @@
+PackageIdentifier: LiquidTerm.LiquidTerm
+PackageVersion: 0.1.0
+PackageName: LiquidTerm — Obsidian Edition
+Publisher: LiquidTerm Contributors
+License: Apache-2.0
+ShortDescription: Beyond the Terminal. Rust-powered Windows terminal and AI agent workspace.
+ManifestType: singleton
+ManifestVersion: 1.6.0

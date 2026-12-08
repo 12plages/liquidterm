@@ -1,0 +1,12 @@
+{
+  "version": "0.1.0",
+  "description": "LiquidTerm — Obsidian Edition: Beyond the Terminal.",
+  "license": "Apache-2.0",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/liquidterm/liquidterm/releases/download/v0.1.0/LiquidTerm-0.1.0-x64.zip",
+      "hash": "TBD_ON_RELEASE"
+    }
+  },
+  "bin": "liquidterm.exe"
+}

@@ -1,0 +1,23 @@
+# Rust / Cargo
+/target/
+**/*.rs.bk
+
+# Node / Frontend / Electron
+node_modules/
+frontend/node_modules/
+frontend/dist/
+electron-shell/node_modules/
+
+# Build & Release artifacts
+/dist/
+*.exe
+*.msi
+*.zip
+
+# Local secrets & user data
+.env
+.env.*
+*.dpapi
+*.db
+*.db-wal
+*.db-shm

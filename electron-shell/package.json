@@ -1,0 +1,13 @@
+{
+  "name": "liquidterm-electron-shell",
+  "version": "0.1.0",
+  "private": true,
+  "description": "LiquidTerm — Obsidian Edition (Alternative Electron UI Shell)",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^35.0.0"
+  }
+}

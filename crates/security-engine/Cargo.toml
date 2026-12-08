@@ -1,0 +1,11 @@
+[package]
+name = "security-engine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+shared-types.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+chrono.workspace = true

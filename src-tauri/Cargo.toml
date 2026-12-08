@@ -1,0 +1,39 @@
+[package]
+name = "liquidterm"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description.workspace = true
+
+[lib]
+name = "liquidterm_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+uuid.workspace = true
+reqwest.workspace = true
+shared-types.workspace = true
+shell-engine.workspace = true
+terminal-core.workspace = true
+command-engine.workspace = true
+security-engine.workspace = true
+storage-engine.workspace = true
+system-engine.workspace = true
+network-engine.workspace = true
+model-engine.workspace = true
+agent-harness.workspace = true
+filesystem-engine.workspace = true
+mcp-engine.workspace = true
